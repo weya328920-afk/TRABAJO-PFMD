@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.ejemplo.worldcards.ui.login.LoginFragment"
+        android:label="Iniciar Sesión">
+        <action
+            android:id="@+id/action_login_to_decks"
+            app:destination="@id/deckListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/deckListFragment"
+        android:name="com.ejemplo.worldcards.ui.deck.DeckListFragment"
+        android:label="Mazos de Países">
+        <action
+            android:id="@+id/action_decks_to_cards"
+            app:destination="@id/cardListFragment" />
+        <action
+            android:id="@+id/action_decks_to_study"
+            app:destination="@id/studyFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cardListFragment"
+        android:name="com.ejemplo.worldcards.ui.card.CardListFragment"
+        android:label="Tarjetas">
+        <argument android:name="deckId" app:argType="long" />
+        <argument android:name="deckName" app:argType="string" />
+        <action
+            android:id="@+id/action_cards_to_detail"
+            app:destination="@id/cardDetailFragment" />
+        <action
+            android:id="@+id/action_cards_to_edit"
+            app:destination="@id/cardEditFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cardDetailFragment"
+        android:name="com.ejemplo.worldcards.ui.card.CardDetailFragment"
+        android:label="Detalle del País">
+        <argument android:name="cardId" app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cardEditFragment"
+        android:name="com.ejemplo.worldcards.ui.card.CardEditFragment"
+        android:label="Nueva / Editar Tarjeta">
+        <argument android:name="deckId" app:argType="long" />
+        <argument android:name="cardId" app:argType="long" android:defaultValue="-1L" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/studyFragment"
+        android:name="com.ejemplo.worldcards.ui.study.StudyFragment"
+        android:label="Modo Estudio">
+        <argument android:name="deckId" app:argType="long" />
+    </fragment>
+
+</navigation>
